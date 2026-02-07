@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Hide Privy modal close button */
+#privy-dialog [aria-label="Close"],
+#privy-dialog button[class*="close"],
+#privy-modal-content [aria-label="Close"],
+#privy-modal-content button[class*="close"],
+iframe#privy-iframe ~ div button[aria-label="Close"] {
+  display: none !important;
+}
+
+/* Prevent Privy backdrop from being clickable (disable outside-click dismiss) */
+#privy-dialog-backdrop,
+#privy-modal-overlay,
+div[data-privy-dialog-backdrop] {
+  pointer-events: none !important;
+}
+
+/* Re-enable pointer events on the actual modal content */
+#privy-dialog,
+#privy-dialog > div,
+#privy-modal-content,
+div[data-privy-dialog-content] {
+  pointer-events: auto !important;
+}

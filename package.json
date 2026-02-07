@@ -1,0 +1,20 @@
+{
+  "name": "defi-borrowing-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeFi Borrowing PoC - Venus Protocol on BSC Testnet",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "contracts"
+  ],
+  "scripts": {
+    "frontend": "npm run dev --workspace=frontend",
+    "backend": "npm run dev --workspace=backend",
+    "contracts": "npx hardhat compile --config contracts/hardhat.config.cjs",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
